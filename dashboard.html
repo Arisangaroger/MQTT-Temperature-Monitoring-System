@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Arisanga Temperature Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        h1 {
+            font-size: 60px;
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Live Temperature Monitoring System</h2>
+
+    <h3>Topic: Arisanga/data</h3>
+
+    <h1 id="temp">Waiting for data...</h1>
+
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+    <script>
+
+        // Connect to MQTT broker via WebSocket
+        const client = mqtt.connect("ws://157.173.101.159:9001");
+
+        client.on("connect", function () {
+            console.log("Connected to MQTT Broker");
+
+            client.subscribe("Arisanga/data");
+        });
+
+        client.on("message", function (topic, message) {
+
+            let value = message.toString();
+
+            document.getElementById("temp").innerHTML =
+                value + " °C";
+
+            console.log("Received:", value);
+        });
+
+    </script>
+
+</body>
+
+</html>
